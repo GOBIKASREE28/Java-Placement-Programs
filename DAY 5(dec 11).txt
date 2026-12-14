@@ -1,0 +1,441 @@
+OUTPUT :
+
+Input: n = 7
+Output: 21
+Explanation: Numbers in the range [1, 7] that are divisible by 3, 5, or 7 are 3, 5, 6, 7. 
+The sum of these numbers is 21.
+
+
+PROGRAM l:
+
+class Solution {
+    public int sumOfMultiples(int n) {
+        int sum =0;
+        for(int i=0;i<=n;i++){
+            if (i%3==0||i%5==0||i%7==0){
+                sum = sum+i;
+        }
+        }
+        return sum;
+    }
+}
+
+------------------------------------------------------------------------------------------------------
+
+SPIRAL PROGRAM (IMPORTANT QUESTION THAT ASK IN TCS) :
+
+PROGRAM :
+
+step 1 :
+
+import java.util.Scanner;
+class Prg1
+{
+public static void main(String args[])// Step 1
+{
+    Scanner sc=new Scanner(System.in);
+    System.out.print("Enter No: ");
+    int n=sc.nextInt();
+    int matrix[][]=new int[n][n];
+    int r,c;
+ 
+// display Matrix
+
+    for(int i=0;i<n;i++)
+    {
+        for(int j=0;j<n;j++)
+            {
+                System.out.print(matrix[i][j] +"  ");
+}
+         System.out.println();
+}
+}}                          
+
+output Enter No: 5
+0	0	0	0	0	
+0	0	0	0	0	
+0	0	0	0	0	
+0	0	0	0	0	
+0	0	0	0	0	
+
+step 2: 
+import java.util.Scanner;
+class Prg1
+{
+public static void main(String args[])// Step 1
+{
+    Scanner sc=new Scanner(System.in);
+    System.out.print("Enter No: ");
+    int n=sc.nextInt();
+    int matrix[][]=new int[n][n];
+    int r,c,num=1;
+    for(r=0;r<(n+1)/2;r++) // Row
+    {
+    for(c=r;c<n-r;c++) // Fill top rows
+    {
+    matrix[r][c] = num++;
+    } 
+    }
+// display matrix
+    for(int i=0;i<n;i++)
+    {
+        for(int j=0;j<n;j++)
+            {
+                System.out.print(matrix[i][j] +"\t");
+}
+         System.out.println();
+}
+}
+}   
+output :
+
+Enter No: 5
+1	2	3	4	5	
+0	6	7	8	0	
+0	0	9	0	0	
+0	0	0	0	0	
+0	0	0	0	0	
+
+step 4:
+
+import java.util.Scanner;
+class Prg1
+{
+public static void main(String args[])// Step 1
+{
+    Scanner sc=new Scanner(System.in);
+    System.out.print("Enter No: ");
+    int n=sc.nextInt();
+    int matrix[][]=new int[n][n];
+    int r,c,num=1;
+    for(r=0;r<(n+1)/2;r++) // Row
+    {
+    for(c=r;c<n-r;c++) // Fill top rows
+    {
+    matrix[r][c] = num++;
+    } 
+        for(c=r+1;c<n-r;c++) // Fill last cols
+    {
+    matrix[c][n-r-1] = num++;
+    }
+    }
+// display matrix
+    for(int i=0;i<n;i++)
+    {
+        for(int j=0;j<n;j++)
+            {
+                System.out.print(matrix[i][j] +"\t");
+}
+         System.out.println();
+}
+}
+}                   
+
+output:
+
+Enter No: 5
+1	2	3	4	5	
+0	10	11	12	6	
+0	0	15	13	7	
+0	0	0	14	8	
+0	0	0	0	9	
+
+step 3:
+
+import java.util.Scanner;
+class Prg1
+{
+public static void main(String args[])// Step 1
+{
+    Scanner sc=new Scanner(System.in);
+    System.out.print("Enter No: ");
+    int n=sc.nextInt();
+    int matrix[][]=new int[n][n];
+    int r,c,num=1;
+    for(r=0;r<(n+1)/2;r++) // Row
+    {
+    for(c=r;c<n-r;c++) // Fill top rows
+    {
+    matrix[r][c] = num++;
+    } 
+        for(c=r+1;c<n-r;c++) // Fill last cols
+    {
+    matrix[c][n-r-1] = num++;
+    }
+        for(c=n-r-2;c>=r;c--) // Fill last rows
+    {
+    matrix[n-r-1][c] = num++;
+    }
+    }
+// display matrix
+    for(int i=0;i<n;i++)
+    {
+        for(int j=0;j<n;j++)
+            {
+                System.out.print(matrix[i][j] +"\t");
+}
+         System.out.println();
+}
+}
+}                           
+
+output:
+
+Enter No: 5
+1	2	3	4	5	
+0	14	15	16	6	
+0	0	21	17	7	
+0	20	19	18	8	
+13	12	11	10	9	
+
+step 4:
+
+import java.util.Scanner;
+class Prg1
+{
+public static void main(String args[])// Step 1
+{
+    Scanner sc=new Scanner(System.in);
+    System.out.print("Enter No: ");
+    int n=sc.nextInt();
+    int matrix[][]=new int[n][n];
+    int r,c,num=1;
+    for(r=0;r<(n+1)/2;r++) // Row
+    {
+    for(c=r;c<n-r;c++) // Fill top rows
+    {
+    matrix[r][c] = num++;
+    } 
+        for(c=r+1;c<n-r;c++) // Fill last cols
+    {
+    matrix[c][n-r-1] = num++;
+    }
+        for(c=n-r-2;c>=r;c--) // Fill last rows
+    {
+    matrix[n-r-1][c] = num++;
+    }
+        for(c=n-r-2;c>r;c--) // Fill first cols
+    {
+    matrix[c][r] = num++;
+    }
+}
+// display matrix
+    for(int i=0;i<n;i++)
+    {
+        for(int j=0;j<n;j++)
+            {
+                System.out.print(matrix[i][j] +"\t");
+}
+         System.out.println();
+}
+}
+}     
+
+output:
+
+Enter No: 5
+1	2	3	4	5	
+16	17	18	19	6	
+15	24	25	20	7	
+14	23	22	21	8	
+13	12	11	10	9	
+                    
+
+step 6:
+
+
+
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+
+import java.util.Scanner;
+class Prg1
+{
+public static void main(String args[])// Step 1
+{
+    Scanner sc=new Scanner(System.in);
+    System.out.print("Enter No: ");
+    int n=sc.nextInt();
+    int matrix[][]=new int[n][n];
+    int r,c,num=1;
+    for(r=0;r<(n+1)/2;r++) // Row
+    {
+    for(c=r;c<n-r;c++) // Fill top rows
+    {
+    matrix[r][c] = num++;
+    } 
+        for(c=r+1;c<n-r;c++) // Fill last cols
+    {
+    matrix[c][n-r-1] = num++;
+    }
+        for(c=n-r-2;c>=r;c--) // Fill last rows
+    {
+    matrix[n-r-1][c] = num++;
+    }
+        for(c=n-r-2;c>r;c--) // Fill first cols
+    {
+    matrix[c][r] = num++;
+    }
+    }
+        System.out.println("(0,0)");
+    int pp=0;
+for(int i=0;i<n;i++)
+{
+    for(int j=0;j<n;j++)
+    {
+        if(matrix[i][j]%11 ==0)
+        {
+            pp++;
+            System.out.println("(" + i + "," + j + ")");
+        }
+    }
+}
+System.out.println("Total Powerpoints : " +pp);
+// display matrix
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++)
+            {
+                System.out.print(matrix[i][j] +"\t");
+}
+         System.out.println();
+    }
+}
+}
+
+
+output:
+
+Enter No: 5
+(0,0)
+(3,2)
+(4,2)
+Total Powerpoints : 2
+1	2	3	4	5	
+16	17	18	19	6	
+15	24	25	20	7	
+14	23	22	21	8	
+13	12	11	10	9	
+
+
+--------------------------------------------------------------------------------
+
+output:
+Enter No : 3
+Enter Name 1 : sree 
+Enter Name 2 : Alice
+Enter Name 3 : Bob
+Name 1 : Sree
+Name 2 : Alice
+15:07 11-12-2026Name 3 : Bob
+
+
+program :
+
+import java.util.Scanner;
+
+public class NameListExample {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        System.out.print("Enter No : ");
+        int no = sc.nextInt();
+        sc.nextLine(); // Consumes the leftover newline character
+        
+        String[] NameList = new String[no]; // Proper Java array initialization
+        
+        for (int i = 0; i < no; i++) {
+            System.out.print("Enter Name " + (i + 1) + " : ");
+            NameList[i] = sc.nextLine();
+        }
+        
+        for (int i = 0; i < no; i++) {
+            System.out.println("Name " + (i + 1) + " : " + NameList[i]);
+        }
+        
+        sc.close();
+    }
+}
+
+-------------------------------------------------------------------------------------------
+string programs:
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String ename = " Vijaya Nagarajan ";
+        String company = "Zoho";
+        String email = "vijaya@zoho.com";
+        String password = "Java@123";
+        String msg = "Welcome to Zoho Corporation";
+        String fileName = "Resume.pdf";
+
+        System.out.println("Length of Name : " + ename.length());
+        System.out.println("Length of Name : " + ename.trim().length());
+        ename = ename.trim();
+        System.out.println("Last char of Name : " + ename.charAt(ename.length()-1));
+        System.out.println("substring 1 :"+email.substring(7));
+        System.out.println("substring 1 :"+email.substring(7,11));
+        System.out.println("substring 1 :"+email.substring(7,ename.length()-1));
+        System.out.println("substring 1 :"+email.substring(7,ename.length()-1));
+        System.out.println("Starts With? "+ msg.startsWith("We"));
+        System.out.println("Ends With? "+ msg.endsWith("pdf"));  
+        System.out.println("--------------STRING COMPARISION--------------------");
+	System.out.println(password=="Java@123");
+	System.out.println(password.equals("Java@123"));
+	System.out.println(password.equals("java@123"));
+	System.out.println(password.equalsIgnoreCase("java@123"));
+	System.out.println(email.replace("zoho","gmail"));
+        String ipaddress="120.01.01.155";
+            System.out.println(ipaddress.replace(".","-"));
+        System.out.println(email.indexOf("@"));
+        System.out.println(msg.lastIndexOf("o"));
+        System.out.println(company.concat("pvt ltd"));
+            
+    }
+}
+
+
+
+output:
+Length of Name : 18
+Length of Name : 16
+Last char of Name : n
+substring 1 :zoho.com
+substring 1 :zoho
+substring 1 :zoho.com
+substring 1 :zoho.com
+Starts With? true
+Ends With? false
+--------------STRING COMPARISION--------------------
+true
+true
+false
+true
+vijaya@gmail.com
+120-01-01-155
+6
+25
+Zohopvt ltd
+
+
+--------------------------------------------------------------------------------------------
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        String company = "Zoho";
+    char ch[]=company.toCharArray();
+    for(char c:ch)
+      System.out.print(c+ " - ");
+  }
+}
+
+output:
+
+Z - o - h - o -
+            
+
+
