@@ -1,0 +1,551 @@
+collection :
+> Collections are similar to array.
+> Can store more than more than one elements in a single variable name.
+> But may store different types in different mode.
+> Most of the collections objects are stored in java.util package
+> Collection can shrink and grow dynamically
+> It has some predefined methods to add, remove, search and sort eleme
+> Examples of collection Objects :
+ArrayList, HashSet, HashMap, Stack, Queue, TreeMap, TreeSet, Vector
+
+------------------------------------------------------------------------------------
+Class ex Class
+Class im Interface
+Interface ex Interface
+Interface im Class - Not possible
+
+-------------------------------------------------------------------------------------
+				ARRAY LIST 
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Main {
+    public static void main(String args[]) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList lst = new ArrayList<>(); 
+        
+        System.out.print("Enter No : ");
+        int no = sc.nextInt();
+
+        for (int i = 1; i <= no; i++) {
+            System.out.print("Enter Elements " + i + " : ");
+            lst.add(sc.next());
+        }
+
+        for (Object o : lst) {
+            System.out.println(o.toString());
+        }
+        
+        sc.close();
+    }
+}
+//ARRAY SUPPORTS DUPLICATE ELEMENTS 
+
+OUTPUT :
+
+Enter No : 5
+Enter Elements 1 : java
+Enter Elements 2 : java
+Enter Elements 3 : c
+Enter Elements 4 : r
+Enter Elements 5 : python
+java                                                                                                                                                                                                                                                                                                                                         000
+java
+c
+r
+python
+//toString IS A PREDEFINED METHOD 
+
+------------------------------------------------------------------------------------
+				hashset
+
+import java.util.HashSet;
+import java.util.Scanner;
+
+class Main {
+    public static void main(String args[]) {
+        Scanner sc = new Scanner(System.in);
+        HashSet<String> lst = new HashSet<>(); 
+        
+        System.out.print("Enter No : ");
+        int no = sc.nextInt();
+
+        for (int i = 1; i <= no; i++) {
+            System.out.print("Enter Elements " + i + " : ");
+            lst.add(sc.next());
+        }
+
+        for (Object o : lst) {
+            System.out.println(o.toString());
+        }
+        
+        sc.close();
+    }
+}
+//HASHSET DOES NOT SUPPORTS DUPLICATE ELEMENTS 
+
+OUTPUT :
+Enter No : 4
+Enter Elements 1 : 1
+Enter Elements 2 : 2
+Enter Elements 3 : 3
+Enter Elements 4 : 1
+1
+2
+3
+
+---------------------------------------------------------------------------------------------
+// After a name if you find <> - Its consider as a generic type.
+// within <> have to use either Wrapper class or user defined or pre defined cl
+//Should not use primitive tynes
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Main {
+    public static void main(String args[]) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Integer> lst = new ArrayList<>(); 
+        
+        System.out.print("Enter No : ");
+        int no = sc.nextInt();
+
+        for (int i = 1; i <= no; i++) {
+            System.out.print("Enter Elements " + i + " : ");
+            lst.add(sc.nextInt());
+        }
+
+        for (Object o : lst) {
+            System.out.println(o.toString());
+        }
+        
+        sc.close();
+    }
+}
+//ARRAY SUPPORTS DUPLICATE ELEMENTS 
+
+OUTPUT :
+
+Enter No : 4
+Enter Elements 1 : 
+4
+Enter Elements 2 : 7
+Enter Elements 3 : 8
+Enter Elements 4 : 4
+4
+7
+8
+4
+
+-------------------------------------------------------------------------------------------------
+TO STORE MULTIPLE DATATYPE IN ARRAYLIST
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Integer> lst = new ArrayList<>();
+        System.out.print("Enter No : ");
+        int no = sc.nextInt();
+        for (int i = 1; i <= no; i++) {
+            System.out.print("Enter Elements " + i + " : ");
+            lst.add(sc.nextInt());
+        }
+        ArrayList<String> lst1 = new ArrayList<>();
+        System.out.print("Enter No : ");
+        int no1 = sc.nextInt();
+        sc.nextLine();
+        for (int i = 1; i <= no1; i++) {
+            System.out.print("Enter Elements " + i + " : ");
+            lst1.add(sc.nextLine());
+        }
+        List<Object> obj = new ArrayList<>();
+        obj.add(lst);
+        obj.add(lst1);
+        for (Object o : obj) {
+            System.out.println(o.toString());
+        }
+        sc.close();
+    }
+}
+
+
+OUTPUT :
+
+Enter No : 6
+Enter Elements 1 : 123
+Enter Elements 2 : 12
+Enter Elements 3 : 54
+Enter Elements 4 : 8
+Enter Elements 5 : 65
+Enter Elements 6 : 958
+Enter No : 3
+Enter Elements 1 : sree
+Enter Elements 2 : dhara
+Enter Elements 3 : yashika
+[123, 12, 54, 8, 65, 958]
+[sree, dhara, yashika]
+
+--------------------------------------------------------------------------------------------------
+
+// Both ArrayList, HashSet has contains method
+// ArrayList has sort method
+// HashSet doesn't has sort method.
+// Collections class has reverse, shuffle method
+
+---------------------------------------------------------------------------------------------------
+REMOVE,SORT,REVERSE IN ARRAYLIST 
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter No : ");
+        int no = sc.nextInt();
+        sc.nextLine(); // Clears the leftover newline character
+
+        ArrayList<String> lst1 = new ArrayList<>();
+        for (int i = 1; i <= no; i++) {
+            System.out.print("Enter Name " + i + " : ");
+            lst1.add(sc.nextLine());
+        }
+
+        System.out.println("Students List : " + lst1);
+
+        System.out.print("Enter name to remove : ");
+        lst1.remove(sc.nextLine());
+        System.out.println("List after removed students : " + lst1);
+
+        Collections.sort(lst1);
+        System.out.println("List after Sorted students : " + lst1);
+
+        Collections.reverse(lst1);
+        System.out.println("List after reversed students : " + lst1);
+
+        System.out.println("Total students : " + lst1.size());
+
+        System.out.print("Enter index to get Student: ");
+        int idx = sc.nextInt();
+        System.out.println("Student at index " + idx + " : " + lst1.get(idx));
+
+        sc.close();
+    }
+}
+
+OUTPUT :
+
+Enter No : 4
+Enter Name 1 : sree
+Enter Name 2 : swas
+Enter Name 3 : josh
+Enter Name 4 : sadh
+Students List : [sree, swas, josh, sadh]
+Enter name to remove : swas
+List after removed students : [sree, josh, sadh]
+List after Sorted students : [josh, sadh, sree]
+List after reversed students : [sree, sadh, josh]
+Total students : 3
+Enter index to get Student: 2
+Student at index 2 : josh
+
+--------------------------------------------------------------------------------------
+
+SHUFFLE 
+
+PROGRAM :
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String args[]) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter No : ");
+        int no = sc.nextInt();
+        sc.nextLine(); // Consumes the leftover newline character
+        
+        ArrayList<String> lst1 = new ArrayList<>();
+        for (int i = 1; i <= no; i++) {
+            System.out.print("Enter Name " + i + " : ");
+            lst1.add(sc.nextLine());
+        }
+        
+        System.out.println("Students List : " + lst1);
+        
+        for (int i = 1; i <= 5; i++) {
+            Collections.shuffle(lst1);
+            System.out.println("List after Shuffle : " + lst1);
+        }
+    }
+}
+
+
+OUTPUT :
+Enter No : 4
+Enter Name 1 : SREE
+Enter Name 2 : JOSH
+Enter Name 3 : SWAS
+Enter Name 4 : SADH
+Students List : [SREE, JOSH, SWAS, SADH]
+List after Shuffle : [JOSH, SWAS, SREE, SADH]
+List after Shuffle : [JOSH, SREE, SADH, SWAS]
+List after Shuffle : [JOSH, SADH, SREE, SWAS]
+List after Shuffle : [SWAS, SADH, JOSH, SREE]
+List after Shuffle : [SWAS, SREE, SADH, JOSH]
+
+--------------------------------------------------------------------------------------------------------
+ARRAYLIST(SORT AND SUFFLE)
+
+import java.util.ArrayList;
+import java.util.Scanner;
+import java.util.Collections;
+import java.util.Arrays;
+
+class Main {
+    public static void main(String args[]) {
+        Scanner sc = new Scanner(System.in);
+        String[] s = {"CC", "BB", "AA", "DD", "EE"};
+
+        ArrayList<String> lst = new ArrayList<>(Arrays.asList(s)); // Converting an String Array as ArrayList
+        Collections.sort(lst);
+        System.out.println("List after Shuffle : " + lst);
+        Collections.reverse(lst);
+        System.out.println("List after Sort : " + lst);
+    }
+}
+
+OUTPUT:
+List after Shuffle : [AA, BB, CC, DD, EE]
+List after Sort : [EE, DD, CC, BB, AA]
+---------------------------------------------------------------------------------------
+
+CONVERT ARRAYLIST INTO ARRAY(ARRAYLIST)
+
+import java.util.Scanner;
+import java.util.ArrayList;
+
+class Main
+{
+    public static void main(String args[])
+    {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<String> lst = new ArrayList<>();
+        lst.add("AA");
+        lst.add("BB");
+        lst.add("CC");
+        lst.add("DD");
+
+        String[] arr = new String[lst.size()];
+        lst.toArray(arr); // Converting ArrayList to Array
+        String[] s = {"CC", "BB", "AA", "DD", "EE"};
+
+        for (String a : arr)
+            System.out.println("Name : " + a);
+    }
+}
+
+OUTPUT:
+Name : AA
+Name : BB
+Name : CC
+Name : DD
+
+---------------------------------------------------------------------------------------------------
+
+import java.util.HashMap;
+import java.util.Scanner;
+class Main
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+// HashMap<Key, Value>
+HashMap<Integer, String> stu=new HashMap<>();
+stu.put(4001,"ARULNEETHI");
+stu.put(4002, "AGHIL SIVASAMY");
+stu.put(4004,"ASHWIN");
+stu.put(4005, "BAVATHARSHINI");
+stu.put(4006,"BHARATHISHANMUGAM");
+System.out.println("Student Details: "+stu);
+System.out.println("Student Keys: "+stu.keySet());
+System.out.println("Student Values: "+stu.values());
+System.out.println("Contains Reg No: "+stu.containsKey(4004));
+}
+}
+
+OUTPUT
+
+Student Details: {4001=ARULNEETHI, 4002=AGHIL SIVASAMY, 4004=ASHWIN, 4005=BAVATHARSHINI, 4006=BHARATHISHANMUGAM}
+Student Keys: [4001, 4002, 4004, 4005, 4006]
+Student Values: [ARULNEETHI, AGHIL SIVASAMY, ASHWIN, BAVATHARSHINI, BHARATHISHANMUGAM]
+Contains Reg No: true
+
+--------------------------------------------------------------------------------------
+
+242 -anagram 
+
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        if (s.length() != t.length())
+            return false;
+        
+        char[] s1 = s.toCharArray();
+        char[] t1 = t.toCharArray();
+        
+        Arrays.sort(s1);
+        Arrays.sort(t1);
+        
+        return Arrays.equals(s1, t1);
+    }
+}
+
+Example 1:
+
+Input: s = "anagram", t = "nagaram"
+
+Output: true
+
+Example 2:
+
+Input: s = "rat", t = "car"
+
+Output: false
+
+----------------------------------------------------------------------------
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+class Main {
+    public static void main(String args[]) {
+        Scanner sc = new Scanner(System.in);
+
+        List<String> csbs = new ArrayList<>();
+        csbs.add("VIDHYA VARSINI A");
+        csbs.add("VIDUL S");
+        csbs.add("VISHNU KARTHIKEYAN G");
+        csbs.add("VISITHRA R");
+        csbs.add("RAHUL D L");
+
+        List<String> ece = new ArrayList<>();
+        ece.add("BAAVANA SREE K S");
+        ece.add("BALA CHITRA V");
+        ece.add("DANUSHREE S");
+        ece.add("DHARANI N");
+        ece.add("DHARSHANA K G");
+
+        System.out.println("CSBS List : " + csbs);
+        System.out.println("ECE List : " + ece);
+
+        List<List<String>> dept = new ArrayList<>();
+        dept.add(csbs);
+        dept.add(ece);
+
+        System.out.println("All List : " + dept);
+    }
+}
+
+
+OUTPUT :
+CSBS List : [VIDHYA VARSINI A, VIDUL S, VISHNU KARTHIKEYAN G, VISITHRA R, RAHUL D L]
+ECE List : [BAAVANA SREE K S, BALA CHITRA V, DANUSHREE S, DHARANI N, DHARSHANA K G]
+All List : [[VIDHYA VARSINI A, VIDUL S, VISHNU KARTHIKEYAN G, VISITHRA R, RAHUL D L], [BAAVANA SREE K S, BALA CHITRA V, DANUSHREE S, DHARANI N, DHARSHANA K G]]
+------------------------------------------------------------------------------------------------------------------
+
+LinkedList
+What is linkedlist?
+> Type of Linear datatype
+> Stores objects called Nodes
+> A node contains data and reference of Next node
+Points
+> Allows duplicates
+> Maintain insertion order
+>Allow null values
+> Adding and removing elements are efficient in particular position
+
+--------------------------------------------------------------------------------------------------------
+
+import java.util.*;
+
+class Main {
+
+    public static void main(String[] args) {
+	Scanner sc = new Scanner(System.in);
+	LinkedList<String> csbs=new LinkedList<>();
+	csbs.add("Hari");
+	csbs.add("Kavi");
+	csbs.add("Sanju");
+	csbs.add("Sri");
+	System.out.println("All students: "+ csbs+"\n");
+	csbs.addFirst("Aadhira");
+	csbs.addLast("Mayil");
+	System.out.println("All students: "+ csbs);
+    }
+
+}
+
+o/p: 
+
+All students: [Hari, Kavi, Sanju, Sri]
+
+All students: [Aadhira, Hari, Kavi, Sanju, Sri, Mayil]
+
+-----------------------------------------------------------------------------
+ArrayDeque - Collection class
+> ArrayDeque - Array Double ended Queue
+> It allows to add and remove both ends:
+-> front (Beginning)
+-> Rear (End)
+We can use both Stack and Queue in ArrayDeque
+-------------------------------------------------------------------------------
+import java.util.ArrayDeque;
+import java.util.Scanner;
+
+public class Main {
+    public static String removeDuplicates(String s) {
+        ArrayDeque<Character> ad = new ArrayDeque<>();
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (!ad.isEmpty() && ad.peek() == ch) {
+                ad.pop();
+            } else {
+                ad.push(ch);
+            }
+        }
+        StringBuilder res = new StringBuilder();
+        while (!ad.isEmpty()) {
+            res.append(ad.removeLast());
+        }
+        return res.toString();
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        System.out.print("Enter a string: ");
+        String input = sc.nextLine();
+        
+        String result = removeDuplicates(input);
+        System.out.println("Output: " + result);
+        
+        sc.close();
+    }
+}
+
+OUTPUT :
+
+Enter a string: java
+Output: java
+
+----------------------------------------------------------------------------------------------------------
+
+
