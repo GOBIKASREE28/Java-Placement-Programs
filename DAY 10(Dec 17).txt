@@ -1,0 +1,469 @@
+NORMAL CLASS
+
+class Emp {
+    void display() {
+        System.out.println("From method");
+    }
+}
+
+class Main {
+    public static void main(String args[]) {
+        Emp e = new Emp();
+        e.display();
+    }
+}
+
+OUTPUT:
+From method
+
+-----------------------------------------------------
+ABSTRACT CLASS
+abstract class Emp {
+    void display() {
+        System.out.println("From method");
+    }
+}
+                                                 // in abstract class we cannot create object we can inherits
+                                                    them
+class Manger extends Emp{}
+class Main{
+
+
+    public static void main(String args[]) {
+        Emp e = new Manger();
+        e.display();
+    }
+}
+
+OUTPUT:
+From method
+--------------------------------------------------------------------------------------------
+FINAL CLASS:
+
+final class Emp {
+    void display() {
+        System.out.println("From method");
+    }
+}
+
+class Manager extends Emp {}
+
+class Main {
+    public static void main(String args[]) {
+        Emp e = new Manager();
+        e.display();
+    }
+}
+
+Output:
+Error: Cannot inherit from final class Emp
+
+-----------------------------------------------------------------------------
+SINGLETON CLASS://INTRODUCED AT JAVA VERSION 8
+
+public class Main 
+{
+    public static void main(String[] args) 
+    {
+        Emp e = Emp.getReference();
+        e.method("Sales Dept");
+
+        Emp e1 = Emp.getReference();
+        e1.method("Purchase dept");
+    }
+}
+class Emp 
+{
+    private static Emp e = new Emp(); // creating reference
+
+    public static Emp getReference() // Emp is a return type - it returns the object reference
+    {
+        System.out.println("Reference : " + e);
+        return e;
+    }
+
+    public static void method(String dept) 
+    {
+        System.out.println(" Method for singleton - Dept : " + dept);
+    }
+}
+
+OUTPUT:
+
+Reference : Emp@7fe8ea47
+ Method for singleton - Dept : Sales Dept
+Reference : Emp@7fe8ea47
+ Method for singleton - Dept : Purchase dept
+------------------------------------------------------------------------------------------------------
+ANONYMOUS CLASS
+
+class Emp 
+{
+    void method() 
+    {
+        System.out.println(" From Anonymous class");
+    }
+}
+
+public class Main 
+{
+    public static void main(String[] args) 
+    {
+        new Emp().method(); // No need to create reference variable. but can use only once.
+    }
+}
+
+OUTPUT:
+From Anonymous class
+
+-----------------------------------------------------------------------------------
+NESTED CLASS:
+
+public class Main
+{
+    public static void main(String args[]) {
+        Dept d = new Dept();
+        d.display_stu();
+    }
+}
+class Dept // Nested class - Dept - Outer class
+{
+    private class Stu // inner class
+    {
+        public void print()
+        {
+            System.out.println("Student details");
+        }
+    }
+
+    void display_stu()
+    {
+        Stu s = new Stu();
+        s.print();
+    }
+}
+
+OUTPUT:
+
+Student details
+
+-------------------------------------------------------------------------------------------------
+STATIC CLASS:
+
+
+class StaticClass {
+    public static void main(String args[]) {
+        OuterClass.NestedStaticClass printer = new OuterClass.NestedStaticClass();
+        printer.printMessage();
+
+        OuterClass outer = new OuterClass();
+        OuterClass.InnerClass inner = outer.new InnerClass();
+        inner.display();
+    }
+}
+
+class OuterClass {
+    private static String msg = "Static Class";
+    private String msg1 = "Non Static and Static Class";
+
+    public static class NestedStaticClass {
+        public void printMessage() {
+            System.out.println(msg);
+        }
+    }
+
+    public class InnerClass {
+        public void display() {
+            System.out.println(msg);
+            System.out.println(msg1);
+        }
+    }
+}
+
+OUTPUT:
+
+Static Class
+Static Class
+Non Static and Static Class
+
+---------------------------------------------------------------------------------
+public class Main 
+{
+    public static void main(String args[]) 
+    {
+        // Static inner class instantiation
+        Dept.Manager m = new Dept.Manager();
+        m.printMessage();
+
+        // Non-static inner class instantiation
+        Dept d = new Dept();
+        Dept.Emp e = d.new Emp();
+        e.display();
+    }
+}
+class Dept 
+{
+    private static String msg = "Static msg";
+    private String msg1 = "Non Static and Static msg";
+
+    public static class Manager // static inner class
+    {
+        public void printMessage() 
+        {
+            System.out.println(msg + " from Manager ");
+        }
+    }
+
+    public class Emp // concrete inner class
+    {
+        public void display() 
+        {
+            System.out.println(msg + " from Emp ");
+            System.out.println(msg1 + " from Emp ");
+        }
+    }
+}
+
+OUTPUT:
+
+Static msg from Manager 
+Static msg from Emp 
+Non Static and Static msg from Emp 
+
+-------------------------------------------------------------------------------------
+
+1) Nested static class doesn’t need reference of Outer class,
+ but Non-static nested class or Inner class requires Outer class reference.
+
+2) Non-static nested class can access both static and non-static members of Outer class. 
+A static class cannot access non-static members of the Outer class. 
+It can access only static members of Outer class.
+
+-----------------------------------------------------------------------------------------
+class Main
+{
+    public static void main(String args[])
+    {
+        int a;
+        a = 5;
+        System.out.println("a is : " + a);
+        a = 100;
+        System.out.println("a is : " + a);
+    }
+}
+OUTPUT:
+a is : 5
+a is : 10
+
+------------------------------------------------------------------------------------------
+
+LTS - java 25 has 229 packages and 4700+ classes
+Packages
+1. Predefined
+Mostly used packages: lang (default), util, io, net, awt, applet (out dated)
+2. User defined
+> A packages contains sub package, class, sub class, method, constructor, variable declaration, interface, Enum, constant values.
+	java.util.Scanner;
+	package.subpackage.class
+----------------------------------------------------------------------------------
+class Main
+{
+    public static void main(String args[])
+    {
+        A a=new A();
+        a.displayA();
+    }
+}
+class A
+{
+    int def1=100;
+    private int pri1=100;
+    protected int pro1=100;
+    public int pub1=100;
+    void displayA()
+    {
+        System.out.println("Default : " + def1);
+        System.out.println("Private : " + pri1);
+        System.out.println("Protected : " + pro1);
+        System.out.println("Public : " + pub1);
+    }
+}
+output:
+Default : 100
+Private : 100
+Protected : 100
+Public : 100
+----------------------------------------------------------------------------------------------------
+class Main 
+{
+    public static void main(String args[]) 
+    {
+        System.out.println("------ A Class ---------");
+        A a = new A();
+        a.displayA();
+
+        System.out.println("------ B Class ---------");
+        B b = new B();
+        b.displayB();
+
+        System.out.println("------ C Class ---------");
+        C c = new C();
+        c.displayC();
+    }
+}
+class A 
+{
+    int def1 = 10;              // default access modifier
+    private int pri1 = 20;      // private access modifier
+    protected int pro1 = 30;    // protected access modifier
+    public int pub1 = 40;       // public access modifier
+
+    void displayA() // Same class
+    {
+        System.out.println("Default : " + def1);
+        System.out.println("Private : " + pri1);
+        System.out.println("Protected : " + pro1);
+        System.out.println("Public : " + pub1);
+    }
+}
+
+class B extends A 
+{
+    void displayB() // Same package sub class
+    {
+        System.out.println("Default : " + def1);
+        //System.out.println("Private : " + pri1); // Error
+        System.out.println("Protected : " + pro1);
+        System.out.println("Public : " + pub1);
+    }
+}
+
+class C 
+{
+    void displayC() // Same package non sub class
+    {
+        A obja = new A();
+        System.out.println("Default : " + obja.def1);
+        //System.out.println("Private : " + obja.pri1); // Error
+        System.out.println("Protected : " + obja.pro1);
+        System.out.println("Public : " + obja.pub1);
+    }
+}
+
+OUTPUT:
+
+------ A Class ---------
+Default : 10
+Private : 20
+Protected : 30
+Public : 40
+------ B Class ---------
+Default : 10
+Protected : 30
+Public : 40
+------ C Class ---------
+Default : 10
+Protected : 30
+Public : 40
+---------------------------------------------------------------------------------
+class Student {
+    private String name;
+    private int age;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+}
+
+class Main {
+    public static void main(String args[]) {
+        Student s = new Student();
+        s.setName("Rohit");
+        s.setAge(19);
+        System.out.println("Name is : " + s.getName());
+        System.out.println("Age is : " + s.getAge());
+    }
+}
+ OUTPUT :
+
+Name is : Rohit
+Age is : 19
+
+-----------------------------------------------------------------------------------------------------------
+import java.util.Scanner;
+
+class Student {
+    private String name;
+    private int age;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+}
+
+class Main {
+    public static void main(String args[]) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("How many students: ");
+        int n = sc.nextInt();
+
+        for(int i = 1; i <= n; i++) {
+            Student s = new Student();
+
+            System.out.print("Enter name: ");
+            s.setName(sc.next());
+
+            System.out.print("Enter age: ");
+            s.setAge(sc.nextInt());
+
+            System.out.println("Name is : " + s.getName());
+            System.out.println("Age is : " + s.getAge());
+        }
+    }
+}
+
+OUTPUT:
+
+How many students: 4
+Enter name: SREE
+Enter age: 22
+Name is : SREE
+Age is : 22
+Enter name: DHARA
+Enter age: 22
+Name is : DHARA
+Age is : 22
+Enter name: YASHIKA
+Enter age: 1
+Name is : YASHIKA
+Age is : 1
+Enter name: YASHIKAN
+Enter age: 1
+Name is : YASHIKAN
+Age is : 1
+----------------------------------------------------------------------------------
